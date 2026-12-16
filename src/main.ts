@@ -24,6 +24,7 @@ import {
   trophyIcon,
 } from './icons';
 import './style.css';
+import { awardGamePoints, mountPointsPanel } from './points';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -46,6 +47,7 @@ interface GameState {
 }
 
 let state: GameState;
+let pointsRunId = crypto.randomUUID();
 
 function loadSave(): SaveData {
   try {
@@ -69,6 +71,7 @@ function announce(text: string): void {
 }
 
 function newGame(): void {
+  pointsRunId = crypto.randomUUID();
   state.secret = generateSecret();
   state.history = [];
   state.over = false;
@@ -193,6 +196,7 @@ function render(): void {
     </main>
     <div class="live sr-only" id="live" aria-live="polite" aria-atomic="true"></div>`;
   bindEvents();
+  mountPointsPanel('bulls-cows');
 }
 
 function setMessage(text: string, kind: 'info' | 'error' | 'success'): void {
@@ -232,6 +236,7 @@ function submitGuess(): void {
     state.won = true;
     if (state.hintsUsed === 0) state.save = updateBest(state.save, state.history.length);
     persist();
+    awardGamePoints('bulls-cows', pointsRunId);
     render();
     showResult(true);
     return;
