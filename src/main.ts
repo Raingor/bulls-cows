@@ -230,7 +230,7 @@ function submitGuess(): void {
   if (score.bulls === CODE_LENGTH) {
     state.over = true;
     state.won = true;
-    state.save = updateBest(state.save, state.history.length);
+    if (state.hintsUsed === 0) state.save = updateBest(state.save, state.history.length);
     persist();
     render();
     showResult(true);
@@ -255,8 +255,8 @@ function showResult(won: boolean): void {
   const copy = document.querySelector<HTMLElement>('#result-copy');
   if (won) {
     const attempts = state.history.length;
-    if (title) title.textContent = '密码箱打开了';
-    if (copy) copy.textContent = `答案是 ${state.secret}，用了 ${attempts} 次。最佳纪录 ${state.save.bestAttempts} 次。`;
+    if (title) title.textContent = state.hintsUsed > 0 ? '辅助通关 · 密码箱打开了' : '密码箱打开了';
+    if (copy) copy.textContent = `答案是 ${state.secret}，用了 ${attempts} 次。${state.hintsUsed > 0 ? '本局用过提示，不计入无提示最佳纪录。' : `无提示最佳纪录 ${state.save.bestAttempts} 次。`}`;
     setMessage(`猜中了！${attempts} 次解开密码。`, 'success');
   } else {
     if (title) title.textContent = '机会用完了';

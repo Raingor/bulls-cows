@@ -123,7 +123,7 @@ try {
   }
   check('solver wins within 10 attempts', won && attempts <= 10);
   const saved = await desktop.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
-  check('best attempts persisted in localStorage', saved && typeof saved.bestAttempts === 'number' && saved.gamesWon === 1);
+  check('hint-assisted win is labeled and does not create a no-hint record', await desktop.locator('#result-title').textContent().then(t => t.includes('辅助通关')) && saved && saved.bestAttempts === null && saved.gamesWon === 0);
   await desktop.screenshot({ path: `${out}/desktop-1440.png`, fullPage: true });
   await desktop.locator('#play-again').click();
   check('play again starts fresh game', await desktop.locator('.history-item').count() === 0 && await desktop.locator('#result').isHidden());
