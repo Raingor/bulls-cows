@@ -107,23 +107,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .side{flex-direction:column}
 }
 @media(max-width:700px){
-  .topbar{width:calc(100% - 24px);height:80px;min-width:0}
-  .top-note{display:none}
-  .layout{width:calc(100% - 24px);max-width:100%;min-width:0;gap:16px;padding-top:20px}
-  .play{padding:16px;min-width:0}
+  .topbar{width:calc(100% - 40px);height:80px}
+  .layout{width:calc(100% - 40px);gap:16px;padding-top:20px}
+  .play{padding:20px}
   .play h1{font-size:24px}
   .slot{width:44px;height:52px;font-size:22px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .stat{padding:10px 8px}
-  #guess-input{letter-spacing:5px;font-size:22px;padding-inline:8px}
-  .guess-row{min-width:0}
-  .primary{padding-inline:14px;flex:0 0 auto}
-  .history-item{gap:7px;padding-inline:8px}
+  #guess-input{letter-spacing:5px;font-size:22px}
 }
 @media(max-width:380px){
-  .topbar{width:calc(100% - 16px)}
-  .layout{width:calc(100% - 16px);padding-inline:0}
-  .play{padding:12px}
+  .layout{width:calc(100% - 32px)}
   .slot{width:40px;height:48px;font-size:20px}
   .stats{grid-template-columns:1fr 1fr}
 }
